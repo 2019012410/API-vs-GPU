@@ -26,7 +26,7 @@ The comment surface keeps twelve slots (six on mobile) and refreshes them as eac
 
 At wave end the results are a table, not long boxes. The table pages ten rows at a time; `!` marks intercepts that leaked and the shield marks intercepted rows.
 
-![Final arena](preview/final.png)
+![Arena cards with comment bodies revealed](preview/final.png)
 
 The animation is a **demo arrangement**: queues are sampled and reordered from the replay instead of replaying all 1,200 comments in file order. The full-run student/teacher counts are still shown under each model, and the evidence drawer keeps the full aggregate picture. Interception is read from `decision`; no label is exposed to the frontend.
 

@@ -23,4 +23,4 @@ TRL、PEFT、bitsandbytes、Unsloth；Qwen3-14B QLoRA NF4、Qwen3-0.6B NF4+LoRA�
 
 ## Rust 平台页面
 
-![评论区红蓝攻防 Rust 本地平台页面](rust_replay/preview/final.png)
+![评论区红蓝攻防 Rust 本地平台页面（评论正文可见）](rust_replay/preview/final.png)
