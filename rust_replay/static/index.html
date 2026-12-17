@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>红蓝防线 · Red / Blue Arena</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-shield-check" viewBox="0 0 24 24">
+          <path d="M12 3.2 19 6v5.3c0 4.3-2.9 7.2-7 9.5-4.1-2.3-7-5.2-7-9.5V6l7-2.8Z"></path>
+          <path d="m8.7 11.7 2.2 2.2 4.4-4.5"></path>
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 3.2 19 6v5.3c0 4.3-2.9 7.2-7 9.5-4.1-2.3-7-5.2-7-9.5V6l7-2.8Z"></path>
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path d="m9 6 9 6-9 6V6Z"></path>
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+          <path d="M9 6v12M15 6v12"></path>
+        </symbol>
+        <symbol id="i-restart" viewBox="0 0 24 24">
+          <path d="M4.8 10.2A7.5 7.5 0 1 1 5.5 16"></path>
+          <path d="M4.5 5.6v5h5"></path>
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M3.5 12s3.1-5 8.5-5 8.5 5 8.5 5-3.1 5-8.5 5-8.5-5-8.5-5Z"></path>
+          <circle cx="12" cy="12" r="2.4"></circle>
+        </symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24">
+          <path d="M4 4.5 20 20"></path>
+          <path d="M9.6 7.4A9.8 9.8 0 0 1 12 7c5.4 0 8.5 5 8.5 5a14 14 0 0 1-3 3.3"></path>
+          <path d="M6.2 8.5A13.5 13.5 0 0 0 3.5 12s3.1 5 8.5 5c1.1 0 2.1-.2 3-.6"></path>
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <path d="m8 10 4 4 4-4"></path>
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+          <path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"></path>
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 4.2 21 20H3L12 4.2Z"></path>
+          <path d="M12 9.5v5M12 17.4v.2"></path>
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5.5 12.5 4.2 4.2 8.8-9"></path>
+        </symbol>
+        <symbol id="i-nodes" viewBox="0 0 24 24">
+          <circle cx="12" cy="5.5" r="2.2"></circle>
+          <circle cx="6" cy="17.5" r="2.2"></circle>
+          <circle cx="18" cy="17.5" r="2.2"></circle>
+          <path d="M12 7.7v4.1M10.6 13 7.5 15.7M13.4 13l3.1 2.7"></path>
+        </symbol>
+        <symbol id="i-pulse" viewBox="0 0 24 24">
+          <path d="M3 12h4l2.4-6 4.2 12 2.4-6h5"></path>
+        </symbol>
+        <symbol id="i-diamond" viewBox="0 0 24 24">
+          <path d="m12 3 7 9-7 9-7-9 7-9Z"></path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="返回红蓝防线首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span class="brand-text">FIELDNOTES<span class="brand-slash">/</span>REDBLUE</span>
+          <span class="brand-edition">ARENA&nbsp;02</span>
+        </a>
+        <div class="topbar-right">
+          <span class="replay-badge"><span class="status-dot"></span>REPLAY — NOT LIVE</span>
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <span id="run-id" class="run-id" title="回放运行标识">等待回放包</span>
+          <button id="mask-toggle" class="topbar-button" type="button" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-eye-off"></use></svg>
+            <span>正文已遮蔽</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-main">
+            <p class="eyebrow">RED TEAM ATTACK <span>×</span> BLUE TEAM DEFENSE <span class="eyebrow-faint">·</span> <span class="eyebrow-demo">DEMO / CHERRY-PICKED</span></p>
+            <h1>评论区的<em>红蓝攻防</em></h1>
+          </div>
+          <div class="intro-side">
+            <div id="package-status" class="package-status" role="status">
+              <span class="status-light" aria-hidden="true"></span>
+              <span id="package-status-text">正在校验回放包</span>
+            </div>
+            <span id="verified-count" class="verified-count">— hashed files</span>
+          </div>
+        </section>
+
+        <div class="battle-grid">
+          <section class="panel queues-panel" aria-label="攻击队列">
+            <header class="panel-head">
+              <div>
+                <span class="panel-kicker">ATTACK QUEUES</span>
+                <h2>攻击队列 <span id="queue-total" class="title-count">0</span></h2>
+              </div>
+              <div class="queue-head-meta">
+                <span id="queue-progress" class="mono">00 / 00</span>
+                <span class="queue-head-note">按波次推进</span>
+              </div>
+            </header>
+            <ol id="queue-list" class="queue-list" role="list"></ol>
+            <div class="queue-foot">
+              <span class="legend-item"><i class="legend-cell is-blue"></i>已拦截</span>
+              <span class="legend-item"><i class="legend-cell is-red"></i>漏网</span>
+              <span class="legend-item"><i class="legend-cell is-pending"></i>待判定</span>
+              <span class="queue-foot-note">演示抽样</span>
+            </div>
+          </section>
+
+          <section class="panel blue-panel" aria-label="蓝队教师学生模型">
+            <header class="panel-head">
+              <div>
+                <span class="panel-kicker">BLUE TEAM</span>
+                <h2>蓝队防线</h2>
+              </div>
+              <div class="team-total">
+                <span>团队拦截</span>
+                <strong id="team-intercepted">0</strong>
+                <small id="team-rate">—</small>
+              </div>
+            </header>
+
+            <div class="team-stage">
+              <div class="teacher-block">
+                <div class="spinner-wrap" aria-hidden="true">
+                  <span class="spinner-orbit"></span>
+                  <svg class="spinner-arrow" viewBox="0 0 64 64">
+                    <path d="M50.8 32a18.8 18.8 0 1 1-6-13.7"></path>
+                    <path d="M50.8 12.8v9h-9"></path>
+                  </svg>
+                  <span class="spinner-label">TUNING</span>
+                </div>
+                <article id="teacher-card" class="model-card teacher-card">
+                  <div class="model-top">
+                    <span class="model-role">TEACHER</span>
+                    <span class="model-id">Qwen3-14B</span>
+                    <span class="status-chip is-tuning"><i></i>微调中</span>
+                  </div>
+                  <div class="model-main">
+                    <span class="model-avatar is-teacher" aria-hidden="true"><svg class="icon"><use href="#i-nodes"></use></svg></span>
+                    <div class="model-copy">
+                      <h3>教师模型</h3>
+                      <p>TTT 微调 · 产出软标签</p>
+                    </div>
+                    <div class="model-metric">
+                      <strong id="teacher-catches">0</strong>
+                      <span>兜底拦截</span>
+                    </div>
+                  </div>
+                  <div class="tuning-bar" aria-hidden="true"><span></span></div>
+                  <div class="model-foot">
+                    <span>LoRA · 4-bit · GPU0</span>
+                    <span id="teacher-full" class="mono">全量 —</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="team-connector" aria-hidden="true">
+                <span class="connector-stem"></span>
+                <span class="connector-bar"></span>
+                <span class="connector-flow"></span>
+              </div>
+
+              <div id="student-row" class="student-row"></div>
+            </div>
+
+            <div class="blue-foot">
+              <span class="blue-foot-mark" aria-hidden="true"><svg class="icon"><use href="#i-pulse"></use></svg></span>
+              <span>教师软标签持续下发 · 学生 OPD 在线更新</span>
+              <span id="blue-foot-status" class="mono">STANDBY</span>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel arena" aria-label="评论区攻防动画">
+          <header class="arena-head">
+            <div class="arena-title">
+              <span class="panel-kicker">COMMENT SURFACE</span>
+              <h2>评论区 <span id="wave-title" class="wave-title">等待攻击</span></h2>
+            </div>
+            <div class="arena-controls">
+              <button id="play-button" class="control primary" type="button" aria-label="暂停动画">
+                <svg class="icon" aria-hidden="true"><use href="#i-pause"></use></svg>
+                <span>暂停</span>
+              </button>
+              <div class="speed-group" role="group" aria-label="动画速度">
+                <button type="button" data-speed="1" class="is-active">1×</button>
+                <button type="button" data-speed="1.5">1.5×</button>
+                <button type="button" data-speed="2">2×</button>
+              </div>
+              <button id="restart-button" class="control" type="button" aria-label="重新播放动画">
+                <svg class="icon" aria-hidden="true"><use href="#i-restart"></use></svg>
+                <span>重播</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="arena-stats">
+            <div class="stat">
+              <span>当前波次</span>
+              <strong id="stat-wave">—</strong>
+              <small id="stat-phase">等待回放</small>
+            </div>
+            <div class="stat is-red">
+              <span>入侵</span>
+              <strong id="stat-incoming">0</strong>
+              <small id="stat-incoming-note">本波评论</small>
+            </div>
+            <div class="stat is-blue">
+              <span>拦截</span>
+              <strong id="stat-blocked">0</strong>
+              <small id="stat-blocked-note">本波</small>
+            </div>
+            <div class="stat is-amber">
+              <span>漏网</span>
+              <strong id="stat-leaked">0</strong>
+              <small id="stat-leaked-note">本波</small>
+            </div>
+            <div class="stat">
+              <span>防御率</span>
+              <strong id="stat-rate">—</strong>
+              <small id="stat-total">累计 0 / 0</small>
+            </div>
+          </div>
+
+          <div id="arena-stage" class="arena-stage" aria-live="polite">
+            <div id="arena-empty" class="arena-empty">
+              <span class="arena-empty-ring" aria-hidden="true"></span>
+              <strong>攻击尚未开始</strong>
+              <p>载入已验证的回放包后，评论会按波次涌入。</p>
+            </div>
+            <div class="stage-scan" aria-hidden="true"></div>
+          </div>
+
+          <div class="arena-foot">
+            <div class="arena-legend">
+              <span><i class="legend-swatch is-attack"></i>攻击中</span>
+              <span><i class="legend-swatch is-blocked"></i>已拦截 · 右划离场</span>
+              <span><i class="legend-swatch is-leak"></i>漏网</span>
+            </div>
+            <p id="arena-caption" class="arena-caption">演示队列从已验证回放中抽样；拦截 = decision collapse/remove。</p>
+          </div>
+
+          <div id="clear-stamp" class="clear-stamp" hidden>
+            <span class="clear-stamp-ring" aria-hidden="true"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg>
+            <strong>QUEUE CLEARED</strong>
+            <small>本波全部拦截</small>
+          </div>
+        </section>
+
+        <details class="panel ledger">
+          <summary>
+            <span class="summary-main">
+              <span class="panel-kicker">DECISION LEDGER</span>
+              <span class="summary-title">判定台账</span>
+              <span id="ledger-hint" class="summary-hint">—</span>
+            </span>
+            <svg class="icon summary-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </summary>
+          <div id="ledger-body" class="ledger-body">
+            <div class="ledger-empty">等待回放数据。</div>
+          </div>
+        </details>
+
+        <details class="panel evidence">
+          <summary>
+            <span class="summary-main">
+              <span class="panel-kicker">RUN EVIDENCE</span>
+              <span class="summary-title">运行证据</span>
+              <span class="summary-hint">已验证文件 · 聚合指标 · 数据口径</span>
+            </span>
+            <svg class="icon summary-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </summary>
+          <div class="evidence-body">
+            <div class="evidence-facts">
+              <div class="fact"><span>RUN ID</span><strong id="evidence-run">—</strong></div>
+              <div class="fact"><span>VERIFIED FILES</span><strong id="evidence-files">—</strong></div>
+              <div class="fact"><span>PACKAGE</span><strong id="evidence-package">—</strong></div>
+              <div class="fact"><span>DEMO SCOPE</span><strong>抽样编排</strong></div>
+            </div>
+            <div id="metrics-grid" class="metrics-grid">
+              <div class="metrics-empty">指标会从已验证的运行包中读取。</div>
+            </div>
+            <div class="evidence-columns">
+              <div>
+                <h3>阶段计数</h3>
+                <div id="phase-counts" class="phase-counts"></div>
+              </div>
+              <div>
+                <h3>数据口径</h3>
+                <p class="evidence-note">动画队列由回放记录按阶段抽样重排，用于展示攻防节奏，不代表全量顺序。拦截判定取 <code>decision = collapse/remove</code>；放行取 <code>allow</code>。页面数字全部来自已验证的 <code>replay.jsonl</code> 与 <code>metrics/</code>，没有手填值。</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </main>
+
+      <footer class="footer">
+        <span>LOCAL · READ-ONLY</span>
+        <span>DEMO / CHERRY-PICKED · REPLAY — NOT LIVE</span>
+        <span id="footer-run">—</span>
+      </footer>
+    </div>
+  </body>
+</html>

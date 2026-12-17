@@ -1,0 +1,42 @@
+# Local datasets, models, and run artifacts
+archive/
+dist/
+kaggle_1st_place_code/
+.blue_local/
+.upload_state/
+.upload_tools/
+plans/
+*.log
+*.safetensors
+*.gguf
+*.parquet
+
+# Kaggle jobs (keep only the reusable baseline metadata/notebook)
+kernels/**
+!kernels/A_champion_baseline/
+!kernels/A_champion_baseline/kernel-metadata.json
+!kernels/A_champion_baseline/notebook.ipynb
+
+# Credentials and local state
+kaggle.json
+.kaggle/
+.env
+.env.*
+*.pem
+*.key
+*.token
+state/
+*.sqlite
+*.sqlite3
+
+# Python and Rust caches
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/
+venv/
+rust_replay/target/
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
