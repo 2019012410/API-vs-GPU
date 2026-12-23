@@ -1,0 +1,62 @@
+# Legacy project and research checkouts are managed separately.
+# `old/` has its own Git history and contains large datasets/model artifacts.
+/old/
+/.research/
+
+# Datasets, labels, model artifacts and run outputs
+.archive/
+archive/
+data/
+datasets/
+.blue_local/
+dist/
+runs/
+outputs/
+state/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.sqlite
+*.sqlite3
+
+# Never commit local solutions, sealed labels or attack batches.
+solution.csv
+*label*.jsonl
+*attack_batch*.jsonl
+
+# Credentials and local configuration
+.env
+.env.*
+kaggle.json
+.kaggle/
+*.pem
+*.key
+*.token
+*.secret
+credentials.json
+
+# Local tooling state
+.upload_state/
+.upload_tools/
+.dsh-vision-router/
+
+# Python, Rust and editor caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+target/
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude / Codex local agent state
+.claude/
+.codex/
